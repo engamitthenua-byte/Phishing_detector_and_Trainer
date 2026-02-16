@@ -1,0 +1,34 @@
+[
+  {
+    "_id": "1770729700206",
+    "service": "Instagram",
+    "username": "a7409060466@gmail.com",
+    "password": "hh",
+    "ip": "::1",
+    "timestamp": "2026-02-10T13:21:40.207Z"
+  },
+  {
+    "_id": "1770729995341",
+    "service": "Instagram",
+    "username": "a7409060466@gmail.com",
+    "password": "kk",
+    "ip": "::1",
+    "timestamp": "2026-02-10T13:26:35.342Z"
+  },
+  {
+    "_id": "1770730081786",
+    "service": "Google",
+    "username": "a7409060466@gmail.com",
+    "password": "iuiguu",
+    "ip": "::1",
+    "timestamp": "2026-02-10T13:28:01.786Z"
+  },
+  {
+    "_id": "1771144312755",
+    "service": "Google",
+    "username": "aads",
+    "password": "asdsdas",
+    "ip": "::1",
+    "timestamp": "2026-02-15T08:31:52.755Z"
+  }
+]

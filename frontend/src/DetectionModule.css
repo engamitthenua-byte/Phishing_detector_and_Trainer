@@ -1,0 +1,108 @@
+.detection-container {
+    padding: 2rem;
+    color: white;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.scan-interface {
+    display: flex;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.url-input {
+    flex: 1;
+    padding: 15px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 5px;
+    font-size: 1.1rem;
+}
+
+.scan-btn {
+    padding: 0 30px;
+    background: #e1306c;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.scan-btn:hover {
+    background: #c12055;
+}
+
+
+.scan-result {
+    background: #222;
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 5px solid #ccc;
+}
+
+.scan-result.phishing {
+    border-color: #ff4444;
+}
+
+.scan-result.legitimate {
+    border-color: #00c851;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.scan-result.phishing h3 {
+    color: #ff4444;
+}
+
+.scan-result.legitimate h3 {
+    color: #00c851;
+}
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.analysis-item {
+    display: flex;
+    justify-content: space-between;
+    background: #333;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.analysis-item label {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.analysis-item span {
+    font-weight: bold;
+}
+
+.safe {
+    color: #00c851;
+}
+
+.danger {
+    color: #ff4444;
+}
+
+.note {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255, 68, 68, 0.1);
+    color: #ff4444;
+    border-radius: 4px;
+}

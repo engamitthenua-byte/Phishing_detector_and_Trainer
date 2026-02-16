@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in to Facebook</title>
+    <style>
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            width: 980px;
+            justify-content: space-between;
+        }
+
+        .left-col {
+            width: 50%;
+        }
+
+        .left-col h1 {
+            color: #1877f2;
+            font-size: 56px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .left-col p {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+
+        .login-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+            width: 396px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 17px;
+            box-sizing: border-box;
+        }
+
+        .login-btn {
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .divider {
+            border-bottom: 1px solid #dadde1;
+            margin: 20px 0;
+        }
+
+        .create-btn {
+            background-color: #42b72a;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .warning-banner {
+            background-color: #ffeba0;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #f0c000;
+            font-size: 14px;
+            color: #bd4200;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-col">
+            <h1>facebook</h1>
+            <p>Connect with friends and the world around you on Facebook.</p>
+        </div>
+        <div class="login-card">
+            <div class="warning-banner">⚠️ <strong>PHISHING SIMULATION</strong></div>
+            <form action="/simulation/capture" method="POST">
+                <input type="hidden" name="service" value="Facebook">
+                <input type="text" name="username" placeholder="Email or Phone Number" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="login-btn">Log In</button>
+            </form>
+            <a href="#"
+                style="color:#1877f2; text-decoration:none; font-size:14px; display:block; margin-top:15px;">Forgot
+                Password?</a>
+            <div class="divider"></div>
+            <button class="create-btn">Create new account</button>
+        </div>
+    </div>
+</body>
+
+</html>

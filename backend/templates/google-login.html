@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - Google Accounts</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+            width: 450px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 75px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            float: right;
+        }
+
+        .warning-banner {
+            background-color: #ffeba0;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #f0c000;
+            font-size: 14px;
+            color: #bd4200;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <div class="warning-banner">⚠️ <strong>PHISHING SIMULATION</strong></div>
+        <svg class="logo" viewBox="0 0 75 24" width="75" height="24" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" fill-rule="evenodd">
+                <path
+                    d="M9.01 10.32h14.54c.16.8.25 1.63.25 2.5 0 2.27-.63 5.09-2.5 7...26C19.39 21.69 16.27 22.5 12.55 22.5 6.85 22.5 2.22 17.88 2.22 12.18S6.85 1.86 12.55 1.86c3.22 0 5.51 1.18 7.25 2.81l-2.43 2.34c-1.12-1.05-2.61-1.79-4.82-1.79-3.95 0-7.17 3.2-7.17 7.15s3.22 7.15 7.17 7.15c4.54 0 6.25-3.26 6.52-5.46h-6.52v-2.74z"
+                    fill="#4285F4" />
+                <path
+                    d="M32.88 15.65c0 3.19-2.52 5.39-5.61 5.39-3.08 0-5.61-2.2-5.61-5.39 0-3.17 2.52-5.38 5.61-5.38 3.08 0 5.61 2.21 5.61 5.38zm-8.85 0c0 2.05 1.5 3.32 3.24 3.32 1.73 0 3.24-1.27 3.24-3.32 0-2.03-1.5-3.3-3.24-3.3-1.74 0-3.24 1.28-3.24 3.3z"
+                    fill="#EA4335" />
+                <path
+                    d="M45.54 15.65c0 3.19-2.52 5.39-5.61 5.39-3.08 0-5.61-2.2-5.61-5.39 0-3.17 2.52-5.38 5.61-5.38 3.08 0 5.61 2.21 5.61 5.38zm-8.85 0c0 2.05 1.5 3.32 3.24 3.32 1.73 0 3.24-1.27 3.24-3.32 0-2.03-1.5-3.3-3.24-3.3-1.74 0-3.24 1.28-3.24 3.3z"
+                    fill="#FBBC05" />
+                <path
+                    d="M57.88 8.16v12.26c0 5.04-2.97 7.11-6.53 7.11-3.32 0-5.33-2.23-5.96-3.78l2.12-.88c.39.94 1.56 2.3 3.84 2.3 2.49 0 4.04-1.54 4.04-4.42v-1.09h-.14c-.9.99-2.61 1.94-4.97 1.94-4.73 0-8.68-3.56-8.68-7.9 0-4.32 3.95-7.88 8.68-7.88 2.33 0 4.06.94 4.96 1.91h.14V8.16h2.5zm-8.31 7.49c0 1.99 1.48 3.35 3.25 3.35 1.74 0 3.22-1.35 3.22-3.35 0-2.02-1.48-3.38-3.22-3.38-1.76 0-3.25 1.34-3.25 3.38z"
+                    fill="#4285F4" />
+                <path d="M60.78 2.92h2.61v17.48h-2.61z" fill="#34A853" />
+                <path
+                    d="M71.74 19.38c-3.16 0-5.22-1.68-6.28-3.96l10.9-4.51-.37-.93c-.68-1.84-2.81-5.23-7.14-5.23-4.29 0-7.88 3.37-7.88 7.9 0 4.41 3.5 7.88 8.13 7.88 3.75 0 6.27-2.3 7.37-3.95l-1.99-1.33c-1.12 1.66-2.64 2.14-4.74 2.14zm-4.42-4.52c1.47 0 2.73.74 3.16 1.78l-7.7-3.2c-.15 2.53 2.14 5.33 4.54 5.33z"
+                    fill="#EA4335" />
+            </g>
+        </svg>
+        <h1>Sign in</h1>
+        <p>Use your Google Account</p>
+        <form action="/simulation/capture" method="POST">
+            <input type="hidden" name="service" value="Google">
+            <input type="text" name="username" placeholder="Email or phone" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <a href="#" style="float:left; color:#1a73e8; text-decoration:none; font-size:14px; margin-top:12px;">Forgot
+                email?</a>
+            <button type="submit">Next</button>
+        </form>
+    </div>
+</body>
+
+</html>

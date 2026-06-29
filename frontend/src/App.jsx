@@ -6,6 +6,9 @@ import AwarenessModule from './AwarenessModule';
 import DetectionModule from './DetectionModule';
 import VictimData from './VictimData';
 import PhishingGuide from './PhishingGuide';
+import SimulationAnalytics from './components/SimulationAnalytics';
+import SimulatedLogin from './components/SimulatedLogin';
+import AttackFlowVisualization from './components/AttackFlowVisualization';
 import homeBg from './components/home.jpeg';
 import insideBg from './components/bg.jpeg';
 import './App.css';
@@ -28,6 +31,11 @@ function AppContent() {
                     <Route path="/detection" element={<DetectionModule />} />
                     <Route path="/victims" element={<VictimData />} />
                     <Route path="/guide" element={<PhishingGuide />} />
+
+                    {/* Enterprise / Advanced Features Routes */}
+                    <Route path="/analytics" element={<SimulationAnalytics />} />
+                    <Route path="/sim/learning" element={<AttackFlowVisualization />} />
+                    <Route path="/sim/:token" element={<SimulatedLogin />} />
                 </Routes>
             </main>
         </div>

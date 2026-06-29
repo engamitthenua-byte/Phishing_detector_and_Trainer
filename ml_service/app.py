@@ -2,14 +2,19 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import joblib
 import numpy as np
-from feature_extraction import extract_features
+from feature_extraction import extract_features, get_feature_names
 
 app = Flask(__name__)
 CORS(app)
 
-# Load Model
+# Load Model & Explainable AI Weights
 try:
     model = joblib.load('model.pkl')
+    try:
+        xai_weights = joblib.load('feature_weights.pkl')
+    except:
+        xai_weights = None
+        print("Warning: feature_weights.pkl not found. XAI breakdown may be limited.")
     print("Model loaded successfully!")
 except Exception as e:
     print(f"Error loading model: {e}")
@@ -26,49 +31,67 @@ def predict():
 
     data = request.json
     url = data.get('url', '')
+    threshold = data.get('threshold', 0.5) # Dynamic Thresholding Support
     
     if not url:
         return jsonify({"error": "No URL provided"}), 400
 
-    # --- SIMULATION OVERRIDE FOR DEMO ---
-    # If the URL contains 'simulation', forcefully flag it as Phishing
+    # --- SIMULATION OVERRIDE FOR DEMO / ENTERPRISE MODE ---
     if 'simulation' in url or 'localhost' in url:
         return jsonify({
             "url": url,
             "prediction": "Phishing",
-            "risk_score": 99.9,
-            "features": {
-                "length": len(url),
-                "subdomains": 0,
-                "has_at_symbol": False,
-                "is_https": False,
-                "suspicious_chars": 0,
-                "note": " identified as a simulated phishing attack."
+            "risk_score": 99.9, # Return exact unrounded probability style 
+            "is_simulation": True,
+            "xai_explanation": {
+                "URL Length": {"value": len(url), "contribution_score": 5.0, "risk_level": "High"},
+                "Suspicious Keywords": {"value": 1, "contribution_score": 8.0, "risk_level": "High"},
+                "Note": "Forcefully identified as an Organization simulated attack."
             }
         })
-    # ------------------------------------
+    # --------------------------------------------------------
 
-    # Extract features
+    # 1. Extract features dynamically
     features = extract_features(url)
     
-    # Predict (1 = Phishing, 0 = Legitimate)
-    prediction = model.predict([features])[0]
-    probability = model.predict_proba([features])[0][1] # Probability of being phishing
+    # 2. Predict Probabilities instead of discrete classes for Thresholding
+    probability = model.predict_proba([features])[0][1] # Probability of being phishing (Class 1)
+    
+    # Apply tuned threshold (Feature #6)
+    is_phishing = probability >= threshold
+
+    # 3. Explainable AI (XAI) Breakdown (Feature #2)
+    feature_names = get_feature_names()
+    xai_explanation = {}
+    
+    for i, name in enumerate(feature_names):
+        val = features[i]
+        weight = xai_weights.get(name, 0) if xai_weights else 0
+        
+        # Simple attribution: feature value * original model weight impact
+        impact = val * weight
+        
+        risk_level = "Low"
+        if impact > 0.5:
+            risk_level = "High"
+        elif impact > 0:
+            risk_level = "Medium"
+            
+        xai_explanation[name] = {
+            "value": val,
+            "contribution_score": round(impact, 4),
+            "risk_level": risk_level
+        }
     
     result = {
         "url": url,
-        "prediction": "Phishing" if prediction == 1 else "Legitimate",
-        "risk_score": round(probability * 100, 2),
-        "features": {
-            "length": features[0],
-            "subdomains": features[1],
-            "has_at_symbol": bool(features[2]),
-            "is_https": bool(features[5]),
-            "suspicious_chars": features[2] + features[3] + features[4]
-        }
+        "prediction": "Phishing" if is_phishing else "Legitimate",
+        "risk_score": probability, # Send exact math back to Node.js for Hybrid weighting
+        "threshold_used": threshold,
+        "xai_explanation": xai_explanation
     }
+    
     return jsonify(result)
-
 
 if __name__ == '__main__':
     app.run(port=5001, debug=True)

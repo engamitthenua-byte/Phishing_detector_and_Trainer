@@ -1,0 +1,119 @@
+.attack-flow-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    color: white;
+    text-align: center;
+}
+
+.attack-flow-container h2 {
+    color: #ff4444;
+    margin-bottom: 20px;
+}
+
+.educational-warning {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    background: rgba(255, 187, 51, 0.1);
+    border-left: 5px solid #ffbb33;
+    padding: 15px;
+    margin-bottom: 30px;
+    border-radius: 4px;
+    text-align: left;
+}
+
+.flowchart-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 40px 0;
+}
+
+.flow-step {
+    width: 80%;
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid;
+    text-align: left;
+}
+
+.flow-step h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.danger-box {
+    background: #2a2a2a;
+    border-color: #ffbb33;
+    color: #fff;
+}
+
+.danger-box h3 {
+    color: #ffbb33;
+}
+
+.critical-box {
+    background: rgba(255, 68, 68, 0.1);
+    border-color: #ff4444;
+}
+
+.critical-box h3 {
+    color: #ff4444;
+}
+
+.attacker-box {
+    background: #111;
+    border-color: #ff3333;
+}
+
+.attacker-box h3 {
+    color: #ff3333;
+}
+
+.arrow {
+    font-size: 2rem;
+}
+
+.what-went-wrong {
+    background: #222;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.what-went-wrong h3 {
+    margin-top: 0;
+    color: #e1306c;
+}
+
+.what-went-wrong ul {
+    line-height: 1.6;
+}
+
+.what-went-wrong code {
+    background: #000;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #ffbb33;
+}
+
+.ack-button {
+    background: #00c851;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.ack-button:hover {
+    background: #007e33;
+}

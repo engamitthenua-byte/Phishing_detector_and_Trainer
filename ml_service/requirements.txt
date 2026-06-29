@@ -4,6 +4,7 @@ scikit-learn
 pandas
 numpy
 joblib
-whois
+python-whois
+tldextract
 beautifulsoup4
 requests

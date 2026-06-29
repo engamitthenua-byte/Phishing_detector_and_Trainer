@@ -13,6 +13,7 @@ const Navbar = () => {
                 <Link to="/awareness" className="nav-link">Simulation Lab</Link>
                 <Link to="/detection" className="nav-link">Detector</Link>
                 <Link to="/guide" className="nav-link">How to Detect</Link>
+                <Link to="/analytics" className="nav-link">Enterprise Analytics</Link>
                 <Link to="/victims" className="nav-link admin">Victim Data</Link>
             </div>
         </nav>
